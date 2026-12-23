@@ -25,7 +25,7 @@ Each phase ends with passing tests, updated documents and a review by the owner.
 - [x] Browser tests and a CI workflow
 - [x] Research on Rwanda's public procurement data ([SOURCES.md](SOURCES.md))
 - [ ] Try uploads against a real R2 bucket
-- [ ] First CI run, after the first push
+- [x] First CI run, after the first push
 
 ## Phase 3: accounts and organizations (done)
 

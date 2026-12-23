@@ -39,7 +39,7 @@ export default defineConfig({
         REDIS_URL: "",
         TEST_DATABASE_NAME: "tenderradar_e2e",
         MEDIA_ROOT: path.join(process.env.E2E_DIR, "media"),
-        EMAIL_URL: `filemail:///${mailPath.replace(/^\//, "")}`,
+        EMAIL_URL: `filemail:///${mailPath}`,
       },
     },
     {
