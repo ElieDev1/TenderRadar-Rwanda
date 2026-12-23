@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Components use these names, never raw hex values or default
+ * Tailwind colours. Text pairs meet WCAG AA (4.5:1).
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+
+  --color-ink: #14211c;
+  --color-ink-muted: #51605a;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f3f6f4;
+  --color-line: #d5ddd9;
+  --color-line-strong: #78877f;
+
+  --color-brand: #0d5c42;
+  --color-brand-strong: #08402e;
+  --color-brand-tint: #e3f0ea;
+
+  /* Amber is reserved for deadlines and warnings. */
+  --color-warning: #8a4b00;
+  --color-warning-tint: #fdf1dc;
+  --color-danger: #b3261e;
+  --color-danger-tint: #fcebea;
+
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+  --radius-control: 4px;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-ink font-sans;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility page-width {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}

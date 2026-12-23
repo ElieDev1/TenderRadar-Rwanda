@@ -1,0 +1,23 @@
+# Development services only. Credentials here are not for production.
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: tenderradar
+      POSTGRES_PASSWORD: tenderradar
+      POSTGRES_DB: tenderradar
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tenderradar"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:8
+    ports:
+      - "127.0.0.1:6379:6379"
+
+volumes:
+  db:

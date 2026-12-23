@@ -1,0 +1,6 @@
+# Runtime dependencies. Direct dependencies only, pinned to exact versions.
+Django==5.2.20
+djangorestframework==3.18.3
+django-environ==0.14.0
+psycopg[binary]==3.3.11
+celery[redis]==5.7.0
