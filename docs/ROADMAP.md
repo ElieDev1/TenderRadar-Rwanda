@@ -13,15 +13,19 @@ Each phase ends with passing tests, updated documents and a review by the owner.
 - [x] Backend tests
 - [ ] Run once with Docker services and a real Celery worker
 
-## Phase 2: opportunities
+## Phase 2: opportunities (done)
 
-- [ ] Organization, category, opportunity and attachment models with constraints and indexes
-- [ ] Public list and detail API with search, filters and pagination
-- [ ] Explore, kind and detail pages; landing page search, latest and closing soon
-- [ ] About and contact pages
-- [ ] Administrator screens to create, edit, approve, reject and archive
-- [ ] Attachment validation (type, size, content) and storage
-- [ ] Automated browser tests in the repository, and CI
+- [x] Organization, category, opportunity and attachment models with constraints and indexes
+- [x] Separate `kind`, `category` and `organization_type`, each filterable
+- [x] Public list and detail API with full-text search, filters and pagination
+- [x] Explore, kind and detail pages; landing page search, latest and closing soon
+- [x] About and contact pages
+- [x] Create, edit, publish, reject and archive in the admin site, with an audit trail
+- [x] Attachment validation and private storage
+- [x] Browser tests and a CI workflow
+- [x] Research on Rwanda's public procurement data ([SOURCES.md](SOURCES.md))
+- [ ] Try uploads against a real R2 bucket
+- [ ] First CI run, after the first push
 
 ## Phase 3: accounts and organizations
 
@@ -41,7 +45,9 @@ Each phase ends with passing tests, updated documents and a review by the owner.
 
 ## Phase 5: collection
 
-- [ ] Confirm licence and coverage of the Umucyo open contracting data
+- [ ] RPPA permission for its open contracting data, then the importer, treating times as Kigali time
+- [ ] Assess sources for jobs, scholarships, grants and internships
+- [ ] Scheduled job that marks closed opportunities as expired
 - [ ] Source management, schedules, run history and error logs
 - [ ] API and RSS adapters, then authorized pages
 - [ ] Extraction, validation, duplicate detection and review queue
@@ -55,6 +61,7 @@ Each phase ends with passing tests, updated documents and a review by the owner.
 
 ## Decisions needed from the owner
 
+- Ask RPPA for permission to use its data in a service with paid plans
 - Pricing plans, before the pricing page can be built
 - Email provider and domain, before launch
 - Organizations allowed to publish without review, if any

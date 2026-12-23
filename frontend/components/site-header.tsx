@@ -1,10 +1,16 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { kindPages } from "@/lib/kinds";
 import { getCurrentUser } from "@/lib/session";
 import { Logo } from "./logo";
 import { LogoutButton } from "./logout-button";
 import { ButtonLink } from "./ui/button";
 import { Skeleton } from "./ui/skeleton";
+
+const links = [
+  ["/opportunities", "All opportunities"],
+  ...Object.values(kindPages).map(({ path, title }) => [path, title]),
+];
 
 export function SiteHeader() {
   return (
@@ -15,6 +21,17 @@ export function SiteHeader() {
           <AccountNav />
         </Suspense>
       </div>
+      <nav aria-label="Main" className="border-t border-line">
+        <ul className="page-width flex gap-x-6 overflow-x-auto">
+          {links.map(([href, label]) => (
+            <li key={href} className="shrink-0">
+              <Link href={href} className="block py-3 font-semibold hover:text-brand hover:underline">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

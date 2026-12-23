@@ -18,15 +18,20 @@ backend/
   apps/common/       CSRF authentication, error format, throttles, health check
   apps/audit/        append-only audit log
   apps/accounts/     users, roles, sessions, account emails
+  apps/organizations/  who publishes opportunities
+  apps/opportunities/  opportunities, categories, documents, search, moderation
+  apps/contact/      messages from the contact form
 frontend/
   app/(site)/        pages with the site header and footer
   app/(auth)/        login, registration and password pages
   components/ui/     design-system components
   components/forms/  form behaviour
+  components/opportunities/  search form, results, deadlines
+  e2e/               browser tests
   lib/               API client, session, types
 ```
 
-Planned Django apps: `organizations`, `opportunities`, `engagement` (saved items, alerts,
+Planned Django apps: `engagement` (saved items, alerts,
 notifications), `assistant` (AI) and `sources` (collection).
 
 ## Decisions
@@ -39,20 +44,24 @@ notifications), `assistant` (AI) and `sources` (collection).
 | Registration and reset give the same answer for any address | Outsiders cannot find out who has an account | A person who already has an account learns so by email |
 | Django 5.2 LTS | Long-term security support | Newer Django features wait for the next LTS |
 | PostgreSQL full-text search | Enough for the expected volume, with nothing extra to run | Revisit if relevance or volume outgrows it |
+| Django admin for moderation, not custom screens | Complete, permission-checked and audited at little cost | It looks different from the public site. Analytics will get its own pages in the frontend |
+| Search filters are a plain GET form | Results can be bookmarked and shared, and work before JavaScript loads | The page reloads its results on each search |
+| Files are downloaded through the API | Draft documents stay private, and downloads never open as web pages | With local storage, files pass through Django. With R2, users are redirected to a short-lived link |
 | Collected items go to a staging table first | Unreviewed or AI-extracted data can never appear publicly by accident | Someone has to review them |
 
 ## Pages
 
 | Path | Purpose | Access | Phase |
 | --- | --- | --- | --- |
-| `/` | Landing page | Public | 1, search and listings in 2 |
+| `/` | Landing page | Public | 1 and 2 |
 | `/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password` | Account access | Public | 1 |
 | `/account` | Name and password | Logged in | 1 |
 | `/opportunities` | Search and filters, held in the URL | Public | 2 |
 | `/opportunities/[slug]` | Opportunity details | Public | 2 |
 | `/tenders`, `/jobs`, `/scholarships`, `/grants`, `/internships` | Search preset to one kind | Public | 2 |
 | `/about`, `/contact` | Information | Public | 2 |
-| `/admin/...` | Opportunity management; later users, sources and analytics | Administrator | 2 to 5 |
+| Django admin (`/admin/` on the backend) | Opportunities, organizations, categories, messages, audit log; sources in 5 | Administrator | 2 to 5 |
+| `/analytics` | Platform statistics | Administrator | 5 |
 | `/organizations`, `/organizations/[slug]` | Organization directory and profile | Public | 3 |
 | `/dashboard/...` | Recommendations, saved items, deadlines, alerts, profile | Logged in | 3 |
 | `/organization/...` | Profile, submissions, analytics | Organization | 3 |
@@ -75,9 +84,8 @@ notifications), `assistant` (AI) and `sources` (collection).
 Fetch, store raw, extract, validate, check for duplicates, review, publish. Each source has an
 adapter (API, RSS or authorized page) and its own schedule and rate limit.
 
-First source to evaluate: Rwanda's public procurement authority publishes Umucyo data in the Open
-Contracting Data Standard ([registry entry](https://data.open-contracting.org/en/publication/145)).
-Confirm its licence, freshness and coverage of open tenders before building on it.
+Findings about each source, including the licence limits on Rwanda's public procurement data, are in
+[SOURCES.md](SOURCES.md).
 
 ## Infrastructure
 
@@ -95,5 +103,6 @@ Production notes:
 
 - Next.js keeps an `X-Forwarded-For` header sent by the client. The edge proxy must overwrite it, or
   per-address rate limits can be avoided. Login and email limits also count per account.
-- When Phase 2 adds public server-rendered API calls, forward the visitor's address or exempt the
-  Next.js server. Otherwise all visitors share one anonymous limit.
+- Set `FRONTEND_API_KEY` to the same value in both apps. It exempts page rendering from the
+  per-visitor limit; without it, all visitors share one limit. The edge proxy should limit page requests.
+- A missing opportunity answers with status 200 and a `noindex` tag, because Next.js streams the page.

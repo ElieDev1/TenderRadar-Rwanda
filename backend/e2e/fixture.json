@@ -1,0 +1,573 @@
+[
+ {
+  "model": "accounts.user",
+  "pk": 900,
+  "fields": {
+   "email": "admin@example.com",
+   "password": "pbkdf2_sha256$1000000$6goLXVNs6WhbGHryJKYQjF$Wm5illixG7lbBE7o3I1THwuIBZDUcmeneyrFFwGxSQM=",
+   "full_name": "E2E Admin",
+   "role": "admin",
+   "is_active": true,
+   "email_verified_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "organizations.organization",
+  "pk": 900,
+  "fields": {
+   "name": "E2E Lake Trust",
+   "slug": "e2e-lake-trust",
+   "organization_type": "ngo",
+   "country": "RW",
+   "verification_status": "verified",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "organizations.organization",
+  "pk": 901,
+  "fields": {
+   "name": "E2E City Works",
+   "slug": "e2e-city-works",
+   "organization_type": "government",
+   "country": "RW",
+   "verification_status": "unverified",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.category",
+  "pk": 900,
+  "fields": {
+   "name": "E2E Roads",
+   "slug": "e2e-roads"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 900,
+  "fields": {
+   "title": "E2E road repair tender",
+   "slug": "e2e-900",
+   "kind": "tender",
+   "organization": 901,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [
+    "company"
+   ],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z",
+   "category": 900,
+   "value_min": "3000000.00",
+   "value_max": "3000000.00",
+   "currency": "RWF",
+   "location": "Musanze",
+   "verification_status": "verified"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 901,
+  "fields": {
+   "title": "E2E NGO field officer job",
+   "slug": "e2e-901",
+   "kind": "job",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [
+    "individual"
+   ],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 902,
+  "fields": {
+   "title": "E2E closed tender",
+   "slug": "e2e-902",
+   "kind": "tender",
+   "organization": 901,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2020-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 903,
+  "fields": {
+   "title": "E2E hidden draft",
+   "slug": "e2e-903",
+   "kind": "tender",
+   "organization": 901,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "draft",
+   "published_at": null,
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 910,
+  "fields": {
+   "title": "E2E scholarship 01",
+   "slug": "e2e-910",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 911,
+  "fields": {
+   "title": "E2E scholarship 02",
+   "slug": "e2e-911",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 912,
+  "fields": {
+   "title": "E2E scholarship 03",
+   "slug": "e2e-912",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 913,
+  "fields": {
+   "title": "E2E scholarship 04",
+   "slug": "e2e-913",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 914,
+  "fields": {
+   "title": "E2E scholarship 05",
+   "slug": "e2e-914",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 915,
+  "fields": {
+   "title": "E2E scholarship 06",
+   "slug": "e2e-915",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 916,
+  "fields": {
+   "title": "E2E scholarship 07",
+   "slug": "e2e-916",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 917,
+  "fields": {
+   "title": "E2E scholarship 08",
+   "slug": "e2e-917",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 918,
+  "fields": {
+   "title": "E2E scholarship 09",
+   "slug": "e2e-918",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 919,
+  "fields": {
+   "title": "E2E scholarship 10",
+   "slug": "e2e-919",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 920,
+  "fields": {
+   "title": "E2E scholarship 11",
+   "slug": "e2e-920",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 921,
+  "fields": {
+   "title": "E2E scholarship 12",
+   "slug": "e2e-921",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 922,
+  "fields": {
+   "title": "E2E scholarship 13",
+   "slug": "e2e-922",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 923,
+  "fields": {
+   "title": "E2E scholarship 14",
+   "slug": "e2e-923",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 924,
+  "fields": {
+   "title": "E2E scholarship 15",
+   "slug": "e2e-924",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 925,
+  "fields": {
+   "title": "E2E scholarship 16",
+   "slug": "e2e-925",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 926,
+  "fields": {
+   "title": "E2E scholarship 17",
+   "slug": "e2e-926",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 927,
+  "fields": {
+   "title": "E2E scholarship 18",
+   "slug": "e2e-927",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 928,
+  "fields": {
+   "title": "E2E scholarship 19",
+   "slug": "e2e-928",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 929,
+  "fields": {
+   "title": "E2E scholarship 20",
+   "slug": "e2e-929",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 930,
+  "fields": {
+   "title": "E2E scholarship 21",
+   "slug": "e2e-930",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 931,
+  "fields": {
+   "title": "E2E scholarship 22",
+   "slug": "e2e-931",
+   "kind": "scholarship",
+   "organization": 900,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "published",
+   "published_at": "2026-01-01T08:00:00Z",
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ },
+ {
+  "model": "opportunities.opportunity",
+  "pk": 904,
+  "fields": {
+   "title": "E2E second hidden draft",
+   "slug": "e2e-904",
+   "kind": "tender",
+   "organization": 901,
+   "country": "RW",
+   "description": "First paragraph.\n\nSecond paragraph.",
+   "open_to": [],
+   "deadline_at": "2099-01-15T08:00:00Z",
+   "source_url": "https://example.com/notice",
+   "status": "draft",
+   "published_at": null,
+   "created_at": "2026-01-01T08:00:00Z",
+   "updated_at": "2026-01-01T08:00:00Z"
+  }
+ }
+]

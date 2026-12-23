@@ -17,6 +17,8 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 FRONTEND_URL = env("FRONTEND_URL").rstrip("/")
+# Shared with the Next.js server so its page rendering is not rate limited as one visitor.
+FRONTEND_API_KEY = env("FRONTEND_API_KEY", default="")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -25,10 +27,14 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",
     "rest_framework",
     "apps.common",
     "apps.audit",
     "apps.accounts",
+    "apps.organizations",
+    "apps.opportunities",
+    "apps.contact",
 ]
 
 MIDDLEWARE = [
@@ -62,6 +68,8 @@ TEMPLATES = [
 DATABASES = {"default": env.db("DATABASE_URL")}
 DATABASES["default"]["CONN_MAX_AGE"] = 60
 DATABASES["default"]["CONN_HEALTH_CHECKS"] = True
+# Browser tests set this, so they never collide with `manage.py test`.
+DATABASES["default"]["TEST"] = {"NAME": env("TEST_DATABASE_NAME", default=None)}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REDIS_URL = env("REDIS_URL", default="")
@@ -126,7 +134,7 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
     "DEFAULT_THROTTLE_CLASSES": [
-        "rest_framework.throttling.AnonRateThrottle",
+        "apps.common.throttling.PublicRateThrottle",
         "rest_framework.throttling.UserRateThrottle",
     ],
     "DEFAULT_THROTTLE_RATES": {
@@ -135,6 +143,7 @@ REST_FRAMEWORK = {
         "auth_ip": "30/min",
         "login_account": "20/hour",
         "email_account": "5/hour",
+        "contact": "5/hour",
     },
     "NUM_PROXIES": env.int("TRUSTED_PROXY_COUNT", default=1),
     "EXCEPTION_HANDLER": "apps.common.exceptions.exception_handler",
@@ -148,6 +157,30 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Uploaded files are private. They are served only through API views that check access.
+MEDIA_ROOT = env("MEDIA_ROOT", default=str(BASE_DIR / "media"))
+MAX_UPLOAD_BYTES = 20 * 1024 * 1024
+R2_BUCKET = env("R2_BUCKET", default="")
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+if R2_BUCKET:
+    STORAGES["default"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": R2_BUCKET,
+            "endpoint_url": env("R2_ENDPOINT_URL"),
+            "access_key": env("R2_ACCESS_KEY_ID"),
+            "secret_key": env("R2_SECRET_ACCESS_KEY"),
+            "region_name": "auto",
+            "signature_version": "s3v4",
+            "querystring_auth": True,
+            "querystring_expire": 300,
+            "file_overwrite": False,
+        },
+    }
 
 LOGGING = {
     "version": 1,

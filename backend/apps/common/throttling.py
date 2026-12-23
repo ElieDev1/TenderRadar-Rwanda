@@ -1,6 +1,22 @@
 import hashlib
 
+from django.conf import settings
+from django.utils.crypto import constant_time_compare
 from rest_framework.throttling import AnonRateThrottle, SimpleRateThrottle
+
+
+class PublicRateThrottle(AnonRateThrottle):
+    """Per-address limit that does not count pages rendered by our own frontend server.
+
+    Without the exemption, all visitors would share the frontend server's address.
+    """
+
+    def allow_request(self, request, view):
+        key = settings.FRONTEND_API_KEY
+        sent = request.headers.get("X-Frontend-Key", "")
+        if key and constant_time_compare(sent, key):
+            return True
+        return super().allow_request(request, view)
 
 
 class AuthIPThrottle(AnonRateThrottle):
@@ -28,3 +44,11 @@ class EmailAccountThrottle(_AccountThrottle):
     """Stops anyone using our forms to flood a mailbox."""
 
     scope = "email_account"
+
+
+class ContactThrottle(AnonRateThrottle):
+    scope = "contact"
+
+    def get_cache_key(self, request, view):
+        # Unlike the parent class, count logged-in senders too.
+        return self.cache_format % {"scope": self.scope, "ident": self.get_ident(request)}

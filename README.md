@@ -5,8 +5,8 @@ Discover opportunities. Understand requirements. Never miss a deadline.
 TenderRadar collects tenders, jobs, grants, scholarships and similar opportunities, starting with
 Rwanda, and sets out their requirements and deadlines clearly.
 
-**Status:** Phase 1 of 6 is built: accounts, sessions, email verification, password reset, audit log
-and the core design system. There are no opportunity listings yet. See [docs/ROADMAP.md](docs/ROADMAP.md).
+**Status:** Phases 1 and 2 of 6 are built: accounts, opportunity search and detail pages, documents,
+and moderation in the admin site. No data is imported yet, so listings are entered by hand. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Stack
 
@@ -38,7 +38,7 @@ cd backend
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
-Copy-Item .env.example .env      # then set SECRET_KEY
+Copy-Item .env.example .env      # then set SECRET_KEY and FRONTEND_API_KEY
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
@@ -52,13 +52,18 @@ http://localhost:8000/admin/.
 ```powershell
 cd frontend
 npm install
-Copy-Item .env.example .env.local
+Copy-Item .env.example .env.local   # then set the same FRONTEND_API_KEY
 npm run dev
 ```
 
 Always open the app on port 3000. It forwards `/api` to Django, which is what makes login work.
 
-**4. Background worker (optional in development)**
+**4. Publish your first opportunity**
+
+In the admin site, add an organization, then an opportunity, and choose **Save and publish**. It needs
+the address of the original notice, or a tick to say the organization sent it to you.
+
+**5. Background worker (optional in development)**
 
 Without `REDIS_URL`, tasks run inline. To use a real worker, set
 `REDIS_URL=redis://localhost:6379/0` in `backend/.env` and run this from `backend`:
@@ -79,6 +84,7 @@ ruff format --check .
 npm run lint
 npm run typecheck
 npm run build
+npm run test:e2e   # stop both development servers first; needs Google Chrome
 ```
 
 ## Documentation
@@ -86,6 +92,7 @@ npm run build
 - [Architecture](docs/ARCHITECTURE.md): structure, page map, infrastructure and the reasons behind them
 - [Database](docs/DATABASE.md): current and planned schema
 - [API](docs/API.md): conventions, live endpoints and planned modules
+- [Data sources](docs/SOURCES.md): what we know about each source, including licences
 - [Roadmap](docs/ROADMAP.md): finished and pending work
 
 Deployment instructions are part of Phase 6. Do not run the development setup in production.
