@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { apiSend } from "@/lib/api";
+import { hardNavigate } from "@/lib/hard-navigate";
 import type { User } from "@/lib/types";
 import { Button } from "../ui/button";
 import { Field } from "../ui/field";
@@ -75,6 +76,34 @@ export function PasswordForm() {
       />
       <Button type="submit" pending={pending} pendingLabel="Saving…">
         Change password
+      </Button>
+    </form>
+  );
+}
+
+export function DeleteAccountForm() {
+  const { formRef, onSubmit, pending, error, fields } = useApiForm(async (values) => {
+    if (!window.confirm("Delete your account permanently?")) return;
+    await apiSend("POST", "/auth/delete-account", values);
+    hardNavigate("/");
+  });
+  return (
+    <form ref={formRef} onSubmit={onSubmit} className="space-y-5">
+      <p>
+        This erases your account, saved opportunities, alerts and notifications. It cannot be undone.
+        Opportunities published by your organization stay online.
+      </p>
+      {error && <Notice tone="danger">{error.message}</Notice>}
+      <Field
+        label="Your password"
+        name="current_password"
+        type="password"
+        autoComplete="current-password"
+        required
+        errors={fields.current_password}
+      />
+      <Button type="submit" variant="secondary" pending={pending} pendingLabel="Deleting…">
+        Delete account
       </Button>
     </form>
   );

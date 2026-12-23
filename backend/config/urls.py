@@ -9,6 +9,8 @@ api_v1 = [
     path("health", HealthView.as_view(), name="health"),
     path("auth/", include("apps.accounts.urls")),
     path("", include("apps.opportunities.urls")),
+    path("", include("apps.organizations.urls")),
+    path("", include("apps.engagement.urls")),
     path("contact", ContactView.as_view(), name="contact"),
 ]
 

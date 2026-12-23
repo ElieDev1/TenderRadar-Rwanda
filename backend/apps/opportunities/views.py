@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.db.models import Q
 from django.http import FileResponse, HttpResponseRedirect
 from django.utils.http import content_disposition_header
 from rest_framework import generics
@@ -52,14 +53,18 @@ class FilterOptionsView(APIView):
 
 
 class AttachmentDownloadView(APIView):
-    """Files on public opportunities are open to all; other files only to administrators."""
+    """Files on public opportunities are open to all. Others are limited to administrators and to
+    members of the organization that submitted them."""
 
     permission_classes = [AllowAny]
 
     def get(self, request, slug, pk):
         opportunities = Opportunity.objects.all()
-        if not (request.user.is_authenticated and request.user.is_staff):
+        if not request.user.is_authenticated:
             opportunities = opportunities.public()
+        elif not request.user.is_staff:
+            own = Q(is_organization_submission=True, organization__members__user=request.user)
+            opportunities = opportunities.public().distinct() | opportunities.filter(own).distinct()
         attachment = generics.get_object_or_404(
             OpportunityAttachment, pk=pk, opportunity__in=opportunities.filter(slug=slug)
         )

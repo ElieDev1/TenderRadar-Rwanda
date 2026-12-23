@@ -14,6 +14,7 @@ from .services import allowed_transitions, change_status
 
 S = Opportunity.Status
 BUTTONS = {
+    S.DRAFT: "Save and return to draft",
     S.PENDING: "Save and send to review",
     S.PUBLISHED: "Save and publish",
     S.REJECTED: "Save and reject",

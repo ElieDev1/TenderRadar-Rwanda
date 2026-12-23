@@ -63,15 +63,19 @@ class PasswordResetConfirmSerializer(serializers.Serializer):
         return attrs
 
 
-class PasswordChangeSerializer(serializers.Serializer):
+class CurrentPasswordSerializer(serializers.Serializer):
     current_password = PasswordField()
+
+    def validate_current_password(self, value):
+        if not self.context["request"].user.check_password(value):
+            raise serializers.ValidationError("Your current password is not correct.")
+        return value
+
+
+class PasswordChangeSerializer(CurrentPasswordSerializer):
     new_password = PasswordField()
 
     def validate(self, attrs):
         user = self.context["request"].user
-        if not user.check_password(attrs["current_password"]):
-            raise serializers.ValidationError(
-                {"current_password": ["Your current password is not correct."]}
-            )
         check_password_strength(attrs["new_password"], user, field="new_password")
         return attrs

@@ -2,9 +2,12 @@ import { Download, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Deadline } from "@/components/opportunities/deadline";
+import { SavePanel } from "@/components/opportunities/save-panel";
 import { VerifiedMark } from "@/components/opportunities/verified-mark";
 import { Notice } from "@/components/ui/notice";
+import { Skeleton } from "@/components/ui/skeleton";
 import { formatCountry, formatDate, formatFileSize, formatValue } from "@/lib/format";
 import { kindLabel, kindPath } from "@/lib/kinds";
 import { getFilterOptions, getOpportunity } from "@/lib/opportunities";
@@ -49,7 +52,12 @@ export default async function OpportunityPage({ params }: Props) {
       </p>
       <h1 className="mt-2 max-w-4xl text-3xl font-bold tracking-tight break-words">{item.title}</h1>
       <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span className="text-lg">{item.organization.name}</span>
+        <Link
+          href={`/organizations/${item.organization.slug}`}
+          className="text-lg text-brand underline"
+        >
+          {item.organization.name}
+        </Link>
         <span className="text-ink-muted">
           {label(options.organization_types, item.organization.organization_type)}
         </span>
@@ -79,6 +87,11 @@ export default async function OpportunityPage({ params }: Props) {
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             )}
+            <div className="mt-3">
+              <Suspense fallback={<Skeleton className="h-11 w-full" />}>
+                <SavePanel slug={item.slug} />
+              </Suspense>
+            </div>
             <p className="mt-4 text-sm text-ink-muted">
               {item.is_organization_submission && "Submitted by the organization. "}
               {item.is_verified

@@ -4,11 +4,11 @@ PostgreSQL. **Built** tables exist in migrations. **Planned** tables are the des
 and may be refined when built. Every table has `created_at`, and mutable ones have `updated_at`.
 
 ```
-User ─1:1─ UserProfile ─< UserInterest
+User ─1:1─ Preferences
  │
  ├─< OrganizationMember >─ Organization ─< Opportunity >─ Category
  │                              │              │  │
- │                              └─< OrganizationSubmission
+ │                              └─< OrganizationInvitation
  │                                             │
  ├─< SavedOpportunity >────────────────────────┤
  ├─< OpportunityView >─────────────────────────┤
@@ -65,26 +65,28 @@ minimum value is not above the maximum; a value needs a currency. Indexes: GIN o
 
 **ContactMessage**: `name`, `email`, `message`, `is_handled`.
 
-## Planned
+## Built (Phase 3)
 
-### Phase 3: people and organizations
+**OrganizationMember**: `user`, `organization`, `role`. Unique pair. Editors manage opportunities; owners
+also manage the profile and people. Access follows membership, never the account role alone.
 
-**UserProfile**: `country`, `experience_level`, `education_level`, `organization_type`,
-notification preferences. **UserInterest**: `profile`, and one of `category`, `kind` or `keyword`.
-
-**OrganizationMember**: `user`, `organization`, `role` (owner, editor). Unique pair. An organization can
-have several people, and access follows membership rather than the account role alone.
-
-**OrganizationSubmission**: `opportunity` (one-to-one), `organization`, `submitted_by`, `decision`,
-`reviewed_by`, `review_note`, `decided_at`.
+**OrganizationInvitation**: `organization`, `email`, `role`, `invited_by`. Accepted by logging in with that
+confirmed address, so the email needs no secret link.
 
 **SavedOpportunity** and **OpportunityView**: `user`, `opportunity`. Unique pair.
 
-**OpportunityAlert**: `user`, `name`, `filters` (validated search parameters), `frequency`,
-`is_active`, `last_sent_at`.
+**Preferences**: `kinds`, `categories`, `applicant_type`, `country`, and how to deliver each kind of
+notification (`none`, `in_app`, `email`).
 
-**Notification**: `user`, `kind`, `title`, `body`, `url`, `read_at`, `emailed_at`, `dedupe_key`
-(unique per user, so a retried task cannot notify twice).
+**OpportunityAlert**: `user`, `name`, `filters` (validated search parameters), `frequency`, `is_active`.
+
+**Notification**: `user`, title, body, path, read time, and `dedupe_key` (unique per user, so a retried
+task cannot notify twice).
+
+Two planned tables were not needed. Submissions are opportunities with `is_organization_submission` set,
+and the audit log keeps their history. Interests are columns on `Preferences`.
+
+## Planned
 
 ### Phase 4: AI
 

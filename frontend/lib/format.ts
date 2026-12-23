@@ -47,3 +47,13 @@ export function formatFileSize(bytes: number) {
     ? `${Math.max(1, Math.round(bytes / 1024))} KB`
     : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
+
+/** Values for date and time inputs, in Kigali time. */
+export function kigaliInputs(iso: string | null) {
+  if (!iso) return { date: "", time: "" };
+  const moment = new Date(iso);
+  return { date: isoDay.format(moment), time: timeFormat.format(moment) };
+}
+
+/** Without a time, the deadline is the end of that day. Rwanda is always at UTC+2. */
+export const kigaliToIso = (date: string, time: string) => `${date}T${time || "23:59"}:00+02:00`;

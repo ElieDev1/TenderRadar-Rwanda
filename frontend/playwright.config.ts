@@ -13,7 +13,8 @@ const mailPath = path.join(process.env.E2E_DIR, "mail").replaceAll("\\", "/");
 
 export default defineConfig({
   testDir: "e2e",
-  timeout: 30_000,
+  timeout: 60_000,
+  expect: { timeout: 15_000 }, // Slow machines, including CI, can need over 5 seconds to log in.
   workers: 2,
   forbidOnly: Boolean(process.env.CI),
   use: {
@@ -21,6 +22,11 @@ export default defineConfig({
     channel: "chrome", // Uses the installed browser, so nothing is downloaded.
     screenshot: "only-on-failure",
   },
+  projects: [
+    { name: "main", testIgnore: /organizations/ },
+    // Publishes a listing, which would change the counts the other tests look at.
+    { name: "publishing", testMatch: /organizations/, dependencies: ["main"] },
+  ],
   // Stop the development servers first: these use the same ports.
   webServer: [
     {

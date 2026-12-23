@@ -27,12 +27,21 @@ Each phase ends with passing tests, updated documents and a review by the owner.
 - [ ] Try uploads against a real R2 bucket
 - [ ] First CI run, after the first push
 
-## Phase 3: accounts and organizations
+## Phase 3: accounts and organizations (done)
 
-- [ ] Dashboard, profile and interests, saved and recently viewed opportunities
-- [ ] Rule-based recommendations
-- [ ] Organization profiles, members, submissions and analytics
-- [ ] In-app and email notifications, preferences
+- [x] Dashboard with counts, upcoming deadlines, recommendations and recently viewed opportunities
+- [x] Saved opportunities, with reminders 7 days and 1 day before the deadline
+- [x] Alerts that follow a search, daily or weekly
+- [x] Interests and rule-based recommendations
+- [x] In-app and email notifications, settings for each kind, and one-step unsubscribe
+- [x] Data download and account deletion
+- [x] Organizations: public directory and profiles, owners and editors, invitations
+- [x] Submissions: draft, documents, review, withdraw, take offline
+- [x] One place for per-user limits, ready for paid plans (`apps/accounts/entitlements.py`)
+- [x] Research on sources for jobs, scholarships and grants ([SOURCES.md](SOURCES.md))
+- [ ] Organization logos
+- [ ] Organization analytics
+- [ ] Run Celery beat and real email delivery once
 
 ## Phase 4: AI
 
@@ -46,12 +55,11 @@ Each phase ends with passing tests, updated documents and a review by the owner.
 ## Phase 5: collection
 
 - [ ] RPPA permission for its open contracting data, then the importer, treating times as Kigali time
-- [ ] Assess sources for jobs, scholarships, grants and internships
+- [ ] Permission requests listed in [SOURCES.md](SOURCES.md), then adapters, World Bank first
 - [ ] Scheduled job that marks closed opportunities as expired
 - [ ] Source management, schedules, run history and error logs
 - [ ] API and RSS adapters, then authorized pages
 - [ ] Extraction, validation, duplicate detection and review queue
-- [ ] Alerts for new matches and deadline reminders
 
 ## Phase 6: production
 
@@ -61,7 +69,7 @@ Each phase ends with passing tests, updated documents and a review by the owner.
 
 ## Decisions needed from the owner
 
-- Ask RPPA for permission to use its data in a service with paid plans
+- Review and send the RPPA letter, then decide on the other permission requests
 - Pricing plans, before the pricing page can be built
 - Email provider and domain, before launch
 - Organizations allowed to publish without review, if any

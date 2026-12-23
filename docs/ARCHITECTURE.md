@@ -18,8 +18,9 @@ backend/
   apps/common/       CSRF authentication, error format, throttles, health check
   apps/audit/        append-only audit log
   apps/accounts/     users, roles, sessions, account emails
-  apps/organizations/  who publishes opportunities
+  apps/organizations/  who publishes opportunities, their members and submissions
   apps/opportunities/  opportunities, categories, documents, search, moderation
+  apps/engagement/   saved items, alerts, preferences, notifications, recommendations
   apps/contact/      messages from the contact form
 frontend/
   app/(site)/        pages with the site header and footer
@@ -31,8 +32,7 @@ frontend/
   lib/               API client, session, types
 ```
 
-Planned Django apps: `engagement` (saved items, alerts,
-notifications), `assistant` (AI) and `sources` (collection).
+Planned Django apps: `assistant` (AI) and `sources` (collection).
 
 ## Decisions
 
@@ -47,6 +47,9 @@ notifications), `assistant` (AI) and `sources` (collection).
 | Django admin for moderation, not custom screens | Complete, permission-checked and audited at little cost | It looks different from the public site. Analytics will get its own pages in the frontend |
 | Search filters are a plain GET form | Results can be bookmarked and shared, and work before JavaScript loads | The page reloads its results on each search |
 | Files are downloaded through the API | Draft documents stay private, and downloads never open as web pages | With local storage, files pass through Django. With R2, users are redirected to a short-lived link |
+| Published submissions cannot be edited | What the public reads is what a moderator approved | A correction means taking the notice offline or asking an administrator |
+| Invitations need the invited address, not a secret link | A forwarded email gives nobody access | The person must register with that address |
+| Limits per user live in one file, `accounts/entitlements.py` | Paid plans can change them without touching features | None yet |
 | Collected items go to a staging table first | Unreviewed or AI-extracted data can never appear publicly by accident | Someone has to review them |
 
 ## Pages
@@ -55,7 +58,7 @@ notifications), `assistant` (AI) and `sources` (collection).
 | --- | --- | --- | --- |
 | `/` | Landing page | Public | 1 and 2 |
 | `/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password` | Account access | Public | 1 |
-| `/account` | Name and password | Logged in | 1 |
+| `/account` | Name, password, data download, deletion | Logged in | 1 and 3 |
 | `/opportunities` | Search and filters, held in the URL | Public | 2 |
 | `/opportunities/[slug]` | Opportunity details | Public | 2 |
 | `/tenders`, `/jobs`, `/scholarships`, `/grants`, `/internships` | Search preset to one kind | Public | 2 |
@@ -63,8 +66,9 @@ notifications), `assistant` (AI) and `sources` (collection).
 | Django admin (`/admin/` on the backend) | Opportunities, organizations, categories, messages, audit log; sources in 5 | Administrator | 2 to 5 |
 | `/analytics` | Platform statistics | Administrator | 5 |
 | `/organizations`, `/organizations/[slug]` | Organization directory and profile | Public | 3 |
-| `/dashboard/...` | Recommendations, saved items, deadlines, alerts, profile | Logged in | 3 |
-| `/organization/...` | Profile, submissions, analytics | Organization | 3 |
+| `/dashboard/...` | Recommendations, saved items, deadlines, alerts, notifications, preferences | Logged in | 3 |
+| `/organization/...` | Profile, people, submissions | Members of the organization | 3 |
+| `/unsubscribe` | Stops one kind of email | Holder of the email link | 3 |
 | `/assistant`, `/documents/[id]` | Chat and document analysis | Logged in | 4 |
 | `/pricing` | Plans | Public | When plans are decided |
 
@@ -105,4 +109,7 @@ Production notes:
   per-address rate limits can be avoided. Login and email limits also count per account.
 - Set `FRONTEND_API_KEY` to the same value in both apps. It exempts page rendering from the
   per-visitor limit; without it, all visitors share one limit. The edge proxy should limit page requests.
+- Uploads pass through Next.js. If `MAX_UPLOAD_BYTES` changes, change `proxyClientMaxBodySize` in
+  `next.config.ts` and the limit in `components/organization/attachments.tsx` too.
+- Run exactly one Celery beat process. Reminders and alerts depend on it.
 - A missing opportunity answers with status 200 and a `noindex` tag, because Next.js streams the page.

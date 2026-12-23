@@ -39,6 +39,19 @@ export function FilterForm({
       role="search"
       className="space-y-4 rounded-control bg-surface-sunken p-4 sm:p-5"
     >
+      {filters.organization && (
+        <p>
+          <input type="hidden" name="organization" value={filters.organization} />
+          Only from{" "}
+          <Link
+            href={`/organizations/${filters.organization}`}
+            className="font-semibold text-brand underline"
+          >
+            one organization
+          </Link>
+          . Clear filters to search all.
+        </p>
+      )}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className={showKind ? "col-span-2 md:col-span-1" : "col-span-2"}>
           <label htmlFor="q" className="block text-sm font-semibold">

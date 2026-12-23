@@ -10,6 +10,9 @@ export function SiteFooter() {
           check the original notice before you apply.
         </p>
         <nav aria-label="Footer" className="mt-4 flex gap-6">
+          <Link href="/organizations" className="font-semibold text-ink underline">
+            Organizations
+          </Link>
           <Link href="/about" className="font-semibold text-ink underline">
             About
           </Link>

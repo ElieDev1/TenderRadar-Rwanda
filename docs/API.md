@@ -28,12 +28,39 @@ Base path: `/api/v1`. JSON only. Paths have no trailing slash.
 | `POST /auth/password/change` | `current_password`, `new_password` | 204 |
 | `POST /auth/password/reset` | `email` | 202 |
 | `POST /auth/password/reset/confirm` | `uid`, `token`, `password` | 204 |
-
+| `POST /auth/delete-account` | `current_password` | 204 |
 | `GET /opportunities` | Search open opportunities | 200, list |
 | `GET /opportunities/{slug}` | One opportunity, including closed ones | 200 |
 | `GET /opportunities/{slug}/attachments/{id}` | Download a document | 200, or 302 with R2 |
 | `GET /opportunity-filters` | Choices for the search form, with open counts per kind | 200 |
 | `POST /contact` | `name`, `email`, `message` | 201 |
+
+### Organizations and personal data
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /organizations`, `/organizations/{slug}` | Public directory (`q`, `page`) and profile |
+| `GET /me/dashboard` | Counts, deadlines, recommendations, recently viewed |
+| `GET /me/saved`; `GET`, `PUT`, `DELETE /me/saved/{slug}` | Saved opportunities |
+| `POST /me/viewed/{slug}` | Records a view |
+| `GET`, `POST /me/alerts`; `PATCH`, `DELETE /me/alerts/{id}` | Alerts. `filters` takes the search parameters below |
+| `GET /me/notifications`; `GET`, `POST /me/notifications/read` | Inbox; unread count; mark all, or `ids`, as read |
+| `GET`, `PATCH /me/preferences` | Interests and notification settings |
+| `GET /me/export` | Everything held about the user, as a file |
+| `POST /unsubscribe` | `token` from an email. No login needed |
+| `GET`, `POST /me/organizations` | Memberships and invitations; create an organization |
+| `POST`, `DELETE /me/invitations/{id}` | Accept or decline |
+
+Under `/me/organizations/{slug}`, for members only. Everyone else gets 404.
+
+| Method and path | Who | Purpose |
+| --- | --- | --- |
+| `GET`, `PATCH` | Members; owners | Profile. Name, type and country are fixed |
+| `GET /people`; `PATCH`, `DELETE /people/{id}` | Members; owners (anyone may leave) | People and roles |
+| `POST /invitations`; `DELETE /invitations/{id}` | Owners | Invite by email |
+| `GET`, `POST /opportunities`; `GET`, `PATCH`, `DELETE /opportunities/{slug}` | Members | Submissions. Only drafts and rejected ones can change |
+| `POST /opportunities/{slug}/submit`, `/withdraw`, `/take-down` | Members | Change status |
+| `POST /opportunities/{slug}/attachments`; `DELETE .../attachments/{id}` | Members | Multipart field `file`. Up to 10 files |
 
 The 202 answers are the same whether or not the address has an account.
 
@@ -62,6 +89,8 @@ Specific error codes: `validation_error`, `invalid_credentials`, `email_not_veri
 | 20 an hour per account | Login; password change (counted separately) |
 | 5 an hour per email address | Registration, resend and reset request together |
 | 5 an hour per address | Contact form |
+| 3 a day per user | Creating organizations |
+| 20 a day per user | Invitations |
 | 120 a minute per address, 300 a minute per user | Everything else |
 
 ## Planned modules
@@ -69,6 +98,4 @@ Specific error codes: `validation_error`, `invalid_credentials`, `email_not_veri
 | Module | Main paths | Phase |
 | --- | --- | --- |
 | Analytics | `/analytics` | 5 |
-| Organizations | `/organizations`, `/organizations/{slug}`, `/organization/submissions` | 3 |
-| Personal | `/me/profile`, `/me/saved`, `/me/alerts`, `/me/notifications`, `/me/recommendations` | 3 |
 | AI | `/opportunities/{slug}/analysis`, `/opportunities/{slug}/checklist`, `/documents`, `/conversations` | 4 |

@@ -1,7 +1,8 @@
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
+from django.core.exceptions import ValidationError as DjangoValidationError
 from django.middleware.csrf import get_token
 from rest_framework import status
-from rest_framework.exceptions import APIException, PermissionDenied
+from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
@@ -11,6 +12,7 @@ from apps.common.throttling import AuthIPThrottle, EmailAccountThrottle, LoginAc
 
 from . import services
 from .serializers import (
+    CurrentPasswordSerializer,
     EmailSerializer,
     LoginSerializer,
     PasswordChangeSerializer,
@@ -156,4 +158,19 @@ class PasswordChangeView(APIView):
             request=request,
         )
         update_session_auth_hash(request, request.user)  # Keep this device logged in.
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class DeleteAccountView(APIView):
+    throttle_classes = [PasswordChangeThrottle]
+
+    def post(self, request):
+        serializer = CurrentPasswordSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        user = request.user
+        try:
+            services.delete_account(user, request)
+        except DjangoValidationError as exc:
+            raise ValidationError(exc.messages) from exc
+        logout(request)
         return Response(status=status.HTTP_204_NO_CONTENT)

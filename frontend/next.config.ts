@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  experimental: {
+    // Uploads pass through the rewrite below. Django accepts files up to 20 MB; the rest is the
+    // form around the file. Anything longer would be cut off without an error.
+    proxyClientMaxBodySize: "21mb",
+  },
   turbopack: {
     rules: {
       "*.css": {

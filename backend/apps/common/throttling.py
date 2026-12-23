@@ -2,7 +2,7 @@ import hashlib
 
 from django.conf import settings
 from django.utils.crypto import constant_time_compare
-from rest_framework.throttling import AnonRateThrottle, SimpleRateThrottle
+from rest_framework.throttling import AnonRateThrottle, SimpleRateThrottle, UserRateThrottle
 
 
 class PublicRateThrottle(AnonRateThrottle):
@@ -44,6 +44,14 @@ class EmailAccountThrottle(_AccountThrottle):
     """Stops anyone using our forms to flood a mailbox."""
 
     scope = "email_account"
+
+
+class OrganizationCreateThrottle(UserRateThrottle):
+    scope = "organization_create"
+
+
+class InvitationThrottle(UserRateThrottle):
+    scope = "invitation"
 
 
 class ContactThrottle(AnonRateThrottle):

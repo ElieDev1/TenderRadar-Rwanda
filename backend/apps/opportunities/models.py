@@ -2,8 +2,10 @@ from django.conf import settings
 from django.contrib.postgres.fields import ArrayField
 from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.search import SearchVector, SearchVectorField
-from django.db import models
+from django.db import models, transaction
 from django.db.models import Q
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 from django.utils import timezone
 
 from apps.common.fields import CountryField, unique_slug
@@ -125,7 +127,10 @@ class Opportunity(models.Model):
     verification_status = models.CharField(
         max_length=20, choices=VerificationStatus.choices, default=VerificationStatus.UNVERIFIED
     )
-    review_note = models.TextField(blank=True, help_text="Internal. Required when rejecting.")
+    review_note = models.TextField(
+        blank=True,
+        help_text="Required when rejecting. The submitting organization can read it.",
+    )
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         null=True,
@@ -246,3 +251,10 @@ class OpportunityAttachment(models.Model):
             self.content_type = sniff_content_type(self.file)
             self.sha256 = sha256_of(self.file)
         super().save(*args, **kwargs)
+
+
+@receiver(post_delete, sender=OpportunityAttachment)
+def delete_stored_file(sender, instance, **kwargs):
+    """Django keeps the file when a row is deleted. Remove it once the deletion is final."""
+    storage, name = instance.file.storage, instance.file.name
+    transaction.on_commit(lambda: storage.delete(name))

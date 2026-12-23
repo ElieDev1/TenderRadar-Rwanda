@@ -1,28 +1,8 @@
-import { readdirSync, readFileSync } from "node:fs";
-import path from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { emailedLink, logIn } from "./helpers";
 
 const PASSWORD = "umuganda-kigali-42";
 const NEW_PASSWORD = "different-lake-kivu-7";
-
-/** The link most recently emailed to this address. */
-function emailedLink(address: string, page: string) {
-  const folder = path.join(process.env.E2E_DIR!, "mail");
-  const mails = readdirSync(folder)
-    .sort()
-    .map((name) => readFileSync(path.join(folder, name), "utf8"))
-    .flatMap((log) => log.split(/^-{70,}$/m))
-    .filter((mail) => mail.includes(`To: ${address}`) && mail.includes(page));
-  const link = mails.at(-1)?.match(/http:\S+\?\S+/)?.[0];
-  if (!link) throw new Error(`No ${page} email for ${address}`);
-  return link;
-}
-
-async function logIn(page: Page, email: string, password: string) {
-  await page.getByLabel("Email address").fill(email);
-  await page.getByLabel("Password", { exact: true }).fill(password);
-  await page.getByRole("button", { name: "Log in" }).click();
-}
 
 test("register, confirm, log in, change password, log out, reset", async ({ page, context }) => {
   const email = `e2e-${Date.now()}@example.com`;
@@ -49,7 +29,8 @@ test("register, confirm, log in, change password, log out, reset", async ({ page
 
   await page.goto("/login?next=//evil.example/");
   await logIn(page, email, PASSWORD);
-  await expect(page).toHaveURL("/account");
+  await expect(page).toHaveURL("/dashboard");
+  await page.goto("/account");
   const cookie = (await context.cookies()).find(({ name }) => name === "tr_session");
   expect(cookie?.httpOnly).toBe(true);
 

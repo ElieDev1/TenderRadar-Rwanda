@@ -37,6 +37,10 @@ Frontend, from `frontend/`: `npm run lint`, `npm run typecheck`, `npm run build`
 - Register admin classes with `AuditedAdminMixin` so every administrator can use them.
 - API paths have no trailing slash, because Next.js strips them before proxying.
 - Errors always have the shape `{"error": {"code", "message", "fields"}}`.
+- Access to an organization follows `OrganizationMember`, never the account role. Members see only
+  submissions (`submissions_of`), and people outside get a 404.
+- Notify people through `apps/engagement/services.notify` with a stable `dedupe_key`.
+- Per-user limits belong in `apps/accounts/entitlements.py`.
 - Queue tasks with `transaction.on_commit`, and pass ids rather than objects or tokens.
 - Call `apps.audit.services.record` for administrative and security events. Never log secrets.
 - Public auth endpoints must not reveal whether an email address is registered.
@@ -48,6 +52,9 @@ Frontend, from `frontend/`: `npm run lint`, `npm run typecheck`, `npm run build`
 - Cache Components is on: anything that reads cookies must sit inside `<Suspense>`.
 - Server components read the session through `lib/session.ts`. Browser code calls the API through
   `lib/api.ts`, which handles CSRF. Public data for pages comes from `lib/opportunities.ts`. Use `hardNavigate` when logging in or out.
+- Personal pages use `DashboardPage`, `requireUser` and `getAsUser`. One-click actions use `ActionButton`.
+- Never build country names or other `Intl` display names in a client component. Pass them from the
+  server: a different browser version makes React rebuild the form and lose what was typed.
 - Use the tokens in `app/globals.css`. Default Tailwind colours are switched off. Amber is only for
   deadlines and warnings.
 - Icons come from `lucide-react`. No emoji in the interface.

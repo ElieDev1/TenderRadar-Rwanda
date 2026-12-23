@@ -18,7 +18,7 @@ export function LoginForm() {
   const { formRef, onSubmit, pending, error, fields } = useApiForm(async (values) => {
     email.current = values.email;
     await apiSend("POST", "/auth/login", values);
-    hardNavigate(safePath(params.get("next"), "/account"));
+    hardNavigate(safePath(params.get("next"), "/dashboard"));
   });
 
   return (

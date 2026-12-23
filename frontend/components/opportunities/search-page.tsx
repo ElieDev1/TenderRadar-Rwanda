@@ -3,13 +3,14 @@ import { Suspense } from "react";
 import {
   type Filters,
   getFilterOptions,
-  PAGE_SIZE,
   parseFilters,
   type SearchParams,
   searchOpportunities,
 } from "@/lib/opportunities";
+import { PageLinks, pageNumber } from "../ui/page-links";
 import { Notice } from "../ui/notice";
 import { Skeleton } from "../ui/skeleton";
+import { toAlertQuery } from "@/lib/alerts";
 import { FilterForm } from "./filter-form";
 import { OpportunityList } from "./opportunity-list";
 
@@ -43,6 +44,8 @@ async function Results({ path, kind, searchParams }: Omit<Props, "title">) {
     searchOpportunities(kind ? { ...filters, kind } : filters),
   ]);
 
+  const alertQuery = toAlertQuery(kind ? { ...filters, kind } : filters);
+
   return (
     <div className="mt-6">
       <FilterForm action={path} filters={filters} options={options} showKind={!kind} />
@@ -59,15 +62,32 @@ async function Results({ path, kind, searchParams }: Omit<Props, "title">) {
         </div>
       ) : (
         <section aria-label="Results" className="mt-8">
-          <p role="status" className="mb-4 font-semibold">
-            {page.count === 1 ? "1 opportunity" : `${page.count.toLocaleString("en")} opportunities`}
-          </p>
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <p role="status" className="font-semibold">
+              {page.count === 1
+                ? "1 opportunity"
+                : `${page.count.toLocaleString("en")} opportunities`}
+            </p>
+            {alertQuery && (
+              <Link
+                href={`/dashboard/alerts/new?${alertQuery}`}
+                className="font-semibold text-brand underline"
+              >
+                Get alerts for this search
+              </Link>
+            )}
+          </div>
           {page.count > 0 ? (
             <OpportunityList items={page.results} />
           ) : (
             <Empty filters={filters} path={path} />
           )}
-          <Pagination path={path} filters={filters} count={page.count} />
+          <PageLinks
+            path={path}
+            query={filters}
+            current={pageNumber(filters.page)}
+            count={page.count}
+          />
         </section>
       )}
     </div>
@@ -95,23 +115,5 @@ function Empty({ filters, path }: { filters: Filters; path: string }) {
         )}
       </p>
     </div>
-  );
-}
-
-function Pagination({ path, filters, count }: { path: string; filters: Filters; count: number }) {
-  const pages = Math.ceil(count / PAGE_SIZE);
-  if (pages <= 1) return null;
-  const current = Number(filters.page ?? 1);
-  const href = (page: number) =>
-    `${path}?${new URLSearchParams({ ...filters, page: String(page) })}`;
-  const link = "font-semibold text-brand underline";
-  return (
-    <nav aria-label="Pages" className="mt-6 flex items-center justify-between">
-      {current > 1 ? <Link href={href(current - 1)} className={link}>Previous page</Link> : <span />}
-      <p>
-        Page {current} of {pages}
-      </p>
-      {current < pages ? <Link href={href(current + 1)} className={link}>Next page</Link> : <span />}
-    </nav>
   );
 }

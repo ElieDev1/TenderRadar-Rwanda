@@ -4,12 +4,11 @@ from urllib.parse import urlencode
 
 from celery import shared_task
 from django.conf import settings
-from django.core.mail import send_mail
+
+from apps.common.mail import RETRY, send_text_email
 
 from .models import User
 from .tokens import make_reset_params, make_verification_token
-
-_RETRY = {"autoretry_for": (OSError,), "retry_backoff": True, "max_retries": 5}
 
 
 def _link(path, **params):
@@ -17,11 +16,10 @@ def _link(path, **params):
 
 
 def _send(user, subject, paragraphs):
-    body = "\n\n".join([f"Hello {user.full_name},", *paragraphs, "TenderRadar Rwanda"])
-    send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [user.email])
+    send_text_email(user.email, subject, paragraphs, name=user.full_name)
 
 
-@shared_task(**_RETRY)
+@shared_task(**RETRY)
 def send_verification_email(user_id):
     user = User.objects.filter(pk=user_id, is_active=True, email_verified_at=None).first()
     if user is None:
@@ -39,7 +37,7 @@ def send_verification_email(user_id):
     )
 
 
-@shared_task(**_RETRY)
+@shared_task(**RETRY)
 def send_account_exists_email(user_id):
     user = User.objects.filter(pk=user_id, is_active=True).first()
     if user is None:
@@ -56,7 +54,7 @@ def send_account_exists_email(user_id):
     )
 
 
-@shared_task(**_RETRY)
+@shared_task(**RETRY)
 def send_password_reset_email(user_id):
     user = User.objects.filter(pk=user_id, is_active=True).first()
     if user is None:
@@ -73,7 +71,7 @@ def send_password_reset_email(user_id):
     )
 
 
-@shared_task(**_RETRY)
+@shared_task(**RETRY)
 def send_password_changed_email(user_id):
     user = User.objects.filter(pk=user_id, is_active=True).first()
     if user is None:

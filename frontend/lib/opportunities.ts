@@ -1,6 +1,12 @@
 import "server-only";
 import { cache } from "react";
-import type { FilterOptions, OpportunityDetail, OpportunitySummary, Page } from "./types";
+import type {
+  FilterOptions,
+  OpportunityDetail,
+  OpportunitySummary,
+  Page,
+  PublicOrganization,
+} from "./types";
 
 const API_ORIGIN = process.env.API_ORIGIN ?? "http://127.0.0.1:8000";
 
@@ -11,6 +17,7 @@ export const FILTER_KEYS = [
   "q",
   "kind",
   "category",
+  "organization",
   "organization_type",
   "country",
   "scope",
@@ -62,3 +69,14 @@ export const getOpportunity = cache(async (slug: string): Promise<OpportunityDet
 });
 
 export const getFilterOptions = cache(async () => json<FilterOptions>(await get("/opportunity-filters")));
+
+/** Returns null when the page number does not exist. */
+export async function searchOrganizations(q: string, page: number) {
+  const response = await get(`/organizations?${new URLSearchParams({ q, page: String(page) })}`);
+  return response.status === 404 ? null : json<Page<PublicOrganization>>(response);
+}
+
+export const getOrganization = cache(async (slug: string): Promise<PublicOrganization | null> => {
+  const response = await get(`/organizations/${encodeURIComponent(slug)}`);
+  return response.status === 404 ? null : json(response);
+});

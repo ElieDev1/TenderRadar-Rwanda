@@ -33,12 +33,17 @@ export async function apiSend<T = void>(
   path: string,
   body?: unknown,
 ): Promise<T> {
+  const isUpload = body instanceof FormData;
   let response: Response;
   try {
     response = await fetch(`${BASE}${path}`, {
       method,
-      headers: { "Content-Type": "application/json", "X-CSRFToken": await csrfToken() },
-      body: JSON.stringify(body ?? {}),
+      // The browser sets the content type of a file upload itself.
+      headers: {
+        "X-CSRFToken": await csrfToken(),
+        ...(isUpload ? {} : { "Content-Type": "application/json" }),
+      },
+      body: isUpload ? body : JSON.stringify(body ?? {}),
     });
   } catch {
     throw new ApiError(0, "network", "We could not reach TenderRadar. Check your connection and try again.");
@@ -52,6 +57,9 @@ export async function apiSend<T = void>(
   }
   try {
     const { error } = JSON.parse(text);
+    if (response.status === 401) {
+      throw new ApiError(401, error.code, "You were logged out. Log in again to continue.");
+    }
     throw new ApiError(response.status, error.code, error.message, error.fields);
   } catch (caught) {
     if (caught instanceof ApiError) throw caught;

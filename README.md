@@ -5,8 +5,8 @@ Discover opportunities. Understand requirements. Never miss a deadline.
 TenderRadar collects tenders, jobs, grants, scholarships and similar opportunities, starting with
 Rwanda, and sets out their requirements and deadlines clearly.
 
-**Status:** Phases 1 and 2 of 6 are built: accounts, opportunity search and detail pages, documents,
-and moderation in the admin site. No data is imported yet, so listings are entered by hand. See [docs/ROADMAP.md](docs/ROADMAP.md).
+**Status:** Phases 1 to 3 of 6 are built: accounts, opportunity search, moderation, dashboards with saved
+opportunities and alerts, organization accounts, and notifications. No data is imported yet, so listings are entered by hand. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Stack
 
@@ -70,7 +70,10 @@ Without `REDIS_URL`, tasks run inline. To use a real worker, set
 
 ```powershell
 celery -A config worker --loglevel=info --pool=solo   # solo is needed on Windows only
+celery -A config beat --loglevel=info                 # second terminal: reminders and alerts
 ```
+
+Without beat, `python manage.py send_notifications` sends the reminders and alerts that are due.
 
 ## Checks
 

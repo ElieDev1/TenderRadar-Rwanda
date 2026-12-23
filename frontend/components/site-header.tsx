@@ -1,7 +1,8 @@
+import { Bell } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { kindPages } from "@/lib/kinds";
-import { getCurrentUser } from "@/lib/session";
+import { getCurrentUser, getAsUser } from "@/lib/session";
 import { Logo } from "./logo";
 import { LogoutButton } from "./logout-button";
 import { ButtonLink } from "./ui/button";
@@ -43,9 +44,10 @@ async function AccountNav() {
     <nav aria-label="Account" className="flex items-center gap-5">
       {user ? (
         <>
-          <Link href="/account" className="font-semibold hover:underline">
-            Account
+          <Link href="/dashboard" className="font-semibold hover:underline">
+            Dashboard
           </Link>
+          <NotificationLink />
           <LogoutButton />
         </>
       ) : (
@@ -57,5 +59,26 @@ async function AccountNav() {
         </>
       )}
     </nav>
+  );
+}
+
+async function NotificationLink() {
+  const { unread } = await getAsUser<{ unread: number }>("/me/notifications/read");
+  return (
+    <Link
+      href="/dashboard/notifications"
+      aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}
+      className="relative p-2 hover:text-brand"
+    >
+      <Bell aria-hidden className="size-5" />
+      {unread > 0 && (
+        <span
+          aria-hidden
+          className="absolute -top-0.5 -right-1 min-w-5 rounded-full bg-danger px-1 text-center text-xs font-bold text-white"
+        >
+          {unread > 99 ? "99+" : unread}
+        </span>
+      )}
+    </Link>
   );
 }

@@ -1,6 +1,7 @@
 """Account workflows. Views validate input and shape responses; the rules live here."""
 
 from django.contrib.auth.hashers import make_password
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 
@@ -96,3 +97,24 @@ def reset_password(uid, token, password, request=None):
         user.save(update_fields=["email_verified_at", "updated_at"])
     set_password(user, password, action="user.password_reset", request=request)
     return True
+
+
+@transaction.atomic
+def delete_account(user, request=None):
+    """Erase the account and everything personal attached to it.
+
+    Opportunities of an organization stay, because they belong to the organization. Audit entries
+    stay without a name.
+    """
+    from apps.organizations.models import OrganizationInvitation
+    from apps.organizations.services import owned_alone_with_colleagues
+
+    if user.role == User.Role.ADMIN:
+        raise ValidationError("Another administrator must remove an administrator account.")
+    blocked = owned_alone_with_colleagues(user)
+    if blocked:
+        names = ", ".join(organization.name for organization in blocked)
+        raise ValidationError(f"First make another person an owner of {names}.")
+    record("user.deleted", target=user, request=request)
+    OrganizationInvitation.objects.filter(email=user.email).delete()
+    user.delete()

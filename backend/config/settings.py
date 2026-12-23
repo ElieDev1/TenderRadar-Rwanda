@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import environ
+from celery.schedules import crontab
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -34,6 +35,7 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.organizations",
     "apps.opportunities",
+    "apps.engagement",
     "apps.contact",
 ]
 
@@ -92,6 +94,16 @@ CELERY_TASK_IGNORE_RESULT = True
 CELERY_TASK_TIME_LIMIT = 300
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 CELERY_TIMEZONE = "Africa/Kigali"
+CELERY_BEAT_SCHEDULE = {
+    "deadline-reminders": {
+        "task": "apps.engagement.tasks.send_deadline_reminders",
+        "schedule": crontab(minute=15),
+    },
+    "opportunity-alerts": {
+        "task": "apps.engagement.tasks.send_alerts",
+        "schedule": crontab(hour=7, minute=0),
+    },
+}
 
 # Authentication
 AUTH_USER_MODEL = "accounts.User"
@@ -144,6 +156,8 @@ REST_FRAMEWORK = {
         "login_account": "20/hour",
         "email_account": "5/hour",
         "contact": "5/hour",
+        "organization_create": "3/day",
+        "invitation": "20/day",
     },
     "NUM_PROXIES": env.int("TRUSTED_PROXY_COUNT", default=1),
     "EXCEPTION_HANDLER": "apps.common.exceptions.exception_handler",
